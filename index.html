@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Komisen Jualan</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> Kalkulator Komisen Jualan</h1>
+            <p>Rekod jualan dan komisen anda dengan mudah dan eksport ke PDF</p>
+        </header>
+        <div class="form-container">
+            <form id="salesForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tarikh">Tarikh:</label>
+                        <input type="date" id="tarikh" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modelKereta">Model Kereta:</label>
+                        <input type="text" id="modelKereta" placeholder="Cth: Proton X50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modelBattery">Model Bateri:</label>
+                        <input type="text" id="modelBattery" placeholder="Cth: Lithium-ion 50kWh" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lokasiMula">Lokasi Mula:</label>
+                        <input type="text" id="lokasiMula" placeholder="Cth: Kuala Lumpur" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lokasiSampai">Lokasi Sampai:</label>
+                        <input type="text" id="lokasiSampai" placeholder="Cth: Johor Bahru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kaedahPembayaran">Kaedah Pembayaran:</label>
+                        <select id="kaedahPembayaran" required>
+                            <option value="" disabled selected>Pilih kaedah</option>
+                            <option value="Tunai">Tunai</option>
+                            <option value="Pindahan">Pindahan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlahPembayaran">Jumlah Pembayaran (RM):</label>
+                        <input type="number" id="jumlahPembayaran" step="0.01" placeholder="Cth: 50000.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlahKomisen">Jumlah Komisen (RM):</label>
+                        <input type="number" id="jumlahKomisen" step="0.01" placeholder="Cth: 2500.00" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah Rekod</button>
+            </form>
+        </div>
+
+        <div class="table-header">
+            <h2>Senarai Rekod Jualan</h2>
+            <button id="exportPDF" class="btn btn-secondary"><i class="fas fa-file-pdf"></i> Eksport ke PDF</button>
+        </div>
+
+        <div class="table-container">
+            <table id="salesTable">
+                <thead>
+                    <tr>
+                        <th>Tarikh</th>
+                        <th>Model Kereta</th>
+                        <th>Model Bateri</th>
+                        <th>Lokasi Mula</th>
+                        <th>Lokasi Sampai</th>
+                        <th>Kaedah Pembayaran</th>
+                        <th>Jumlah Pembayaran (RM)</th>
+                        <th>Jumlah Komisen (RM)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        <div class="total-commission">
+            <p>Jumlah Keseluruhan Komisen: <span id="totalKomisen">RM 0.00</span></p>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
